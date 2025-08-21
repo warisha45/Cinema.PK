@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cinema PK</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="assets/images/favicon-16x16.png">
+    <link rel="stylesheet" href="assets/details.css">
+</head>
+
+<body class="bg-black text-light">
+    <!-- Header & Navbar -->
+    <header>
+        <nav class="navbar navbar-expand-lg custom-navbar">
+            <div class="container-fluid">
+                <a class="navbar-brand d-flex align-items-center" href="../index.html">
+                    <!-- Simple cinema icon using emoji or SVG -->
+                    <span style="font-size:2rem; color:#ffd600; margin-right:8px;">🎬</span>
+                    <span class="cinema-logo-text">Cinema PK</span>
+                </a>
+                 <div class="container2">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Search movies, dramas, songs..." />
+                        <button onclick="searchContent()"><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="results" id="results"></div>
+                </div>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarHeader">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarHeader">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-light" href="#" id="categoryDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Menu
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="categoryDropdown">
+                                <li><a class="dropdown-item" href="../index.html">Home</a></li>
+                                <li><a class="dropdown-item" href="../subscription/subscribe.html">Subscribe</a></li>
+                                <li><a class="dropdown-item" href="../about/about.html">About us</a></li>
+                                <li><a class="dropdown-item" href="../contact us/contact.html">Contact us</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="collapse navbar-collapse" id="navbarHeader">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-light" href="#" id="categoryDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Categories
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="categoryDropdown">
+                                <li><a class="dropdown-item" href="../catagory/movies.html">Movies</a></li>
+                                <li><a class="dropdown-item" href="../catagory/dramas.html">Dramas</a></li>
+                                <li><a class="dropdown-item" href="../catagory/songs.html">Songs</a></li>
+                                <li><a class="dropdown-item" href="../catagory/cartoons.html">Animated Cartoons</a></li>
+                            </ul>
+                        </li>
+                        <!-- Login/Sign Up Dropdown -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-light" href="#" id="accountDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Account
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end"
+                                aria-labelledby="accountDropdown">
+                                <li>
+                                    <a class="dropdown-item" href="#" data-bs-toggle="modal"
+                                        data-bs-target="#login">Login</a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#" data-bs-toggle="modal"
+                                        data-bs-target="#signup">Sign Up</a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="login" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content bg-black text-light">
+                <div class="modal-header">
+                    <h5 class="modal-title" style="color:#ffd600;">Login</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form action="https://formsubmit.co/aliyanamir911@gmail.com" method="POST">
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">Email address</label>
+                            <input type="email" class="form-control" id="loginEmail"
+                                style="background-color:#2f2f2f; color:#fff;" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="loginPassword"
+                                style="background-color:#2f2f2f; color:#fff;" required>
+                        </div>
+                        <button type="submit" class="btn" style="background-color: #ff1a1a; color:#fff;">Login</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal fade" id="signup" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content bg-black text-light">
+                <div class="modal-header">
+                    <h5 class="modal-title" style="color:#ffd600;">Sign Up</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form action="https://formsubmit.co/aliyanamir911@gmail.com" method="POST">
+                        <div class="mb-3">
+                            <label for="signupName" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="signupName"
+                                style="background-color:#2f2f2f; color:#fff;" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="signupEmail" class="form-label">Email address</label>
+                            <input type="email" class="form-control" id="signupEmail"
+                                style="background-color:#2f2f2f; color:#fff;">
+                        </div>
+                        <div class="mb-3">
+                            <label for="signupPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="signupPassword"
+                                style="background-color:#2f2f2f; color:#fff;" required>
+                        </div>
+                        <button type="submit" class="btn" style="background-color:#ffd600; color:#000;">Sign Up</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section>
+        <div class="container my-5" data-aos="fade-up">
+            <div class="movie-header">
+                <img src="assets/images/meem m 1.webp" alt="Meem Se Mohabbat Poster" id="pic1">
+                <div class="movie-info">
+                    <h1>Meem Se Mohabbat</h1>
+                    <p><strong>Genre:</strong> Romantic, Drama</p>
+                    <p><strong>Release Date:</strong> 2023</p>
+                    <p><strong>Language:</strong> Urdu</p>
+                    <p><strong>Episodes:</strong> 28+</p>
+                    <p><strong>Channel:</strong> Hum TV</p>
+                    <a href="javascript:void(0);" class="btn-watch"
+                        onclick="openTrailer('https://www.youtube.com/embed/FIlSY0TBsQk?si=yLY4xhKav-kg3PZw')">
+                        <i class="fas fa-play"></i> Watch Promo
+                    </a>
+                </div>
+            </div>
+
+            <div class="section" data-aos="fade-up">
+                <h2>Storyline</h2>
+                <p>
+                    \"Meem Se Mohabbat\" is a soulful journey through love, loss, and emotional healing. Centered around
+                    Meher and Mikaal, this drama explores how two broken people find solace in each other while battling
+                    past traumas and societal pressures. A heartwarming tale of redemption and emotional depth.
+                </p>
+            </div>
+
+            <div class="section" data-aos="fade-up">
+                <h2>Cast & Crew</h2>
+                <ul class="cast-list">
+                    <li><strong>Dana neer</strong> as Meher</li>
+                    <li><strong>Ahad raza meer</strong> as Mikaal</li>
+                    <li><strong>Atiqa Odho</strong> as Mikaal's Mother</li>
+                    <li><strong>Misbah Nosheen</strong> – Writer</li>
+                    <li><strong>Ali Faizan</strong> – Director</li>
+                </ul>
+            </div>
+
+            <div class="section" data-aos="fade-up">
+                <h2>Watch Promo</h2>
+                <iframe src="https://www.youtube.com/embed/FIlSY0TBsQk?si=yLY4xhKav-kg3PZw" allowfullscreen></iframe>
+            </div>
+
+
+            <!-- Trailer Modal -->
+            <div id="trailerModal"
+                style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#000000cc; justify-content:center; align-items:center; z-index:9999;">
+                <iframe id="trailerFrame" width="80%" height="450" frameborder="0" allowfullscreen></iframe>
+            </div>
+    </section>
+    <!-- Optional: Footer -->
+    <footer data-aos="fade-up" class="custom-footer bg-dark text-light pt-4 pb-2 mt-5"
+        style="background: linear-gradient(90deg, #2d0000 0%, #1a1a1a 100%); border-top: 2px solid  #ff1a1a;">
+        <div class="container">
+            <div class="row justify-content-center text-center">
+                <div class="col-12 mb-3">
+                    <!-- Logo with text -->
+                    <span style="font-size:2.5rem; color:#ffd600; vertical-align:middle;">🎬</span>
+                    <span class="fw-bold"
+                        style="color: #ff1a1a; font-size:2rem; font-family:'Bebas Neue',sans-serif; vertical-align:middle; letter-spacing:2px;">Cinema
+                        PK</span>
+                    <p style="font-size:1rem; color:#ffd600; margin-top:8px;">Pakistani Movies, Dramas, Songs & Cartoons
+                    </p>
+                </div>
+                <div class="col-12 col-md-10 mb-3">
+                    <div class="d-flex flex-wrap justify-content-center" id="footer-links">
+                        <div>
+                            <h6 class="text-uppercase mb-2">Browse</h6>
+                            <ul class="list-unstyled mb-0">
+                                <li><a href="../catagory/movies.html" class="text-light text-decoration-none">Movies</a>
+                                </li>
+                                <li><a href="../catagory/dramas.html" class="text-light text-decoration-none">Dramas</a>
+                                </li>
+                                <li><a href="../catagory/songs.html" class="text-light text-decoration-none">Songs</a>
+                                </li>
+                                <li><a href="../catagory/cartoons.html"
+                                        class="text-light text-decoration-none">Cartoons</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h6 class="text-uppercase mb-2">Company</h6>
+                            <ul class="list-unstyled mb-0">
+                                <li><a href="../about/about.html" class="text-light text-decoration-none"
+                                        target="_blank">About
+                                        Us</a></li>
+                                <li><a href="../contact us/contact.html" class="text-light text-decoration-none"
+                                        target="_blank">Contact Us</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h6 class="text-uppercase mb-2">Legal</h6>
+                            <ul class="list-unstyled mb-0">
+                                <li><a href="#" class="text-light text-decoration-none">Terms of Use</a></li>
+                                <li><a href="#" class="text-light text-decoration-none">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h6 class="text-uppercase mb-2">Follow Us</h6>
+                            <ul class="list-unstyled mb-0 d-flex justify-content-center">
+                                <li><a href="https://www.facebook.com/" target="_blank"
+                                        class="text-light text-decoration-none"><i
+                                            class="fa-brands fa-facebook"></i></a></li>
+                                <li><a href="https://www.instagram.com/" target="_blank"
+                                        class="text-light text-decoration-none"><i
+                                            class="fa-brands fa-instagram"></i></a></li>
+                                <li><a href="https://www.linkedin.com/" target="_blank"
+                                        class="text-light text-decoration-none"><i
+                                            class="fa-brands fa-linkedin-in"></i></a></li>
+                                <li><a href="https://www.whatsapp.com/" target="_blank"
+                                        class="text-light text-decoration-none"><i
+                                            class="fa-brands fa-whatsapp"></i></a></li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-secondary">
+            <div class="text-center" style="font-size:0.95rem;">
+                © 2025 Cinema PK. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Show modals on button click
+        $(document).ready(function () {
+            $('a[href="#login"]').click(function (e) {
+                e.preventDefault();
+                $('#login').modal('show');
+            });
+            $('a[href="#signup"]').click(function (e) {
+                e.preventDefault();
+                $('#signup').modal('show');
+            });
+            $('#signup').modal('show');
+        });
+        ;
+    </script>
+    <!-- Trailer Modal -->
+    <div id="trailerModal"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#000000cc; justify-content:center; align-items:center; z-index:9999;">
+        <iframe id="trailerFrame" width="80%" height="450" frameborder="0" allowfullscreen></iframe>
+    </div>
+
+    <script>
+        function openTrailer(link) {
+            const modal = document.getElementById('trailerModal');
+            const frame = document.getElementById('trailerFrame');
+            modal.style.display = 'flex';
+            frame.src = link;
+        }
+
+        document.getElementById('trailerModal').addEventListener('click', function () {
+            this.style.display = 'none';
+            document.getElementById('trailerFrame').src = '';
+        });
+    </script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000 });
+
+        function openTrailer(link) {
+            const modal = document.getElementById('trailerModal');
+            const frame = document.getElementById('trailerFrame');
+            modal.style.display = 'flex';
+            frame.src = link;
+        }
+
+        document.getElementById('trailerModal').addEventListener('click', function () {
+            this.style.display = 'none';
+            document.getElementById('trailerFrame').src = '';
+        });
+    </script>
+
+</body>
+
+</html>

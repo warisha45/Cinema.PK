@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cinema PK</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+      <link rel="icon" type="image/png" href="../assets/images/favicon-16x16.png">
+    <link rel="stylesheet" href="assets/catagory.css">
+
+</head>
+
+<body class="bg-black text-light">
+    <!-- Header & Navbar -->
+    <header>
+        <nav class="navbar navbar-expand-lg custom-navbar">
+            <div class="container-fluid">
+                <a class="navbar-brand d-flex align-items-center" href="../index.html">
+                    <!-- Simple cinema icon using emoji or SVG -->
+                    <span style="font-size:2rem; color:#ffd600; margin-right:8px;">🎬</span>
+                    <span class="cinema-logo-text">Cinema PK</span>
+                </a>
+                 <div class="container2">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Search movies, dramas, songs..." />
+                        <button onclick="searchContent()"><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="results" id="results"></div>
+                </div>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarHeader">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarHeader">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-light" href="#" id="categoryDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Menu
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="categoryDropdown">
+                                <li><a class="dropdown-item" href="../index.html">Home</a></li>
+                                 <li><a class="dropdown-item" href="../subscription/subscribe.html">Subscribe</a></li>
+                                <li><a class="dropdown-item" href="../about/about.html">About us</a></li>
+                                <li><a class="dropdown-item" href="../contact us/contact.html">Contact us</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="collapse navbar-collapse" id="navbarHeader">
+                    <!-- Category Dropdown -->
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-light" href="#" id="categoryDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Categories
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="categoryDropdown">
+                                <li><a class="dropdown-item" href="movies.html">Movies</a></li>
+                                <li><a class="dropdown-item" href="dramas.html">Dramas</a></li>
+                                <li><a class="dropdown-item" href="songs.html">Songs</a></li>
+                                <li><a class="dropdown-item" href="cartoons.html">Animated Cartoons</a></li>
+                            </ul>
+                        </li>
+                        <!-- Login/Sign Up Dropdown -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-light" href="#" id="accountDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Account
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end"
+                                aria-labelledby="accountDropdown">
+                                <li>
+                                    <a class="dropdown-item" href="#" data-bs-toggle="modal"
+                                        data-bs-target="#login">Login</a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#" data-bs-toggle="modal"
+                                        data-bs-target="#signup">Sign Up</a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="login" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content bg-black text-light">
+                <div class="modal-header">
+                    <h5 class="modal-title" style="color:#ffd600;">Login</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form action="https://formsubmit.co/aliyanamir911@gmail.com" method="POST">
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">Email address</label>
+                            <input type="email" class="form-control" id="loginEmail"
+                                style="background-color:#2f2f2f; color:#fff;" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="loginPassword"
+                                style="background-color:#2f2f2f; color:#fff;" required>
+                        </div>
+                        <button type="submit" class="btn" style="background-color: #ff1a1a; color:#fff;">Login</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal fade" id="signup" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content bg-black text-light">
+                <div class="modal-header">
+                    <h5 class="modal-title" style="color:#ffd600;">Sign Up</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form action="https://formsubmit.co/aliyanamir911@gmail.com" method="POST">
+                        <div class="mb-3">
+                            <label for="signupName" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="signupName"
+                                style="background-color:#2f2f2f; color:#fff;" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="signupEmail" class="form-label">Email address</label>
+                            <input type="email" class="form-control" id="signupEmail"
+                                style="background-color:#2f2f2f; color:#fff;" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="signupPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="signupPassword"
+                                style="background-color:#2f2f2f; color:#fff;" required>
+                        </div>
+                        <button type="submit" class="btn" style="background-color:#ffd600; color:#000;">Sign Up</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <section class="container my-5">
+        <h2 class="mb-4 text-center"
+            style="color: #ff1a1a; font-family:'Bebas Neue',sans-serif; font-size:2.5rem; letter-spacing:2px;">Dramas
+        </h2>
+        <div class="row row-cols-1 row-cols-md-3 gx-5 gy-5">
+            <!-- Drama Card 1 -->
+            <div class="col">
+                <div class="card h-100 bg-dark text-light border-0 shadow">
+                    <img src="assets/images/kabhi ma kabhi tum.webp" class="card-img-top h-100"
+                        alt="Kabhi ma kabhi tum">
+                    <div class="card-body">
+                        <h5 class="card-title">Kabhi ma Kabhi tum</h5>
+                        <p class="card-text">A legendary romantic drama starring Mahira Khan and Fawad Khan, loved
+                            across Pakistan.</p>
+                        <a href="../movie details/dramadetail.html" class="btn btn-search w-100">Watch Now</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Drama Card 2 -->
+            <div class="col">
+                <div class="card h-100 bg-dark text-light border-0 shadow">
+                    <img src="assets/images/zindagi gulzar ha.webp" class="card-img-top" alt="Zindagi Gulzar Hai">
+                    <div class="card-body">
+                        <h5 class="card-title">Zindagi Gulzar Hai</h5>
+                        <p class="card-text">A story of hope and resilience starring Sanam Saeed and Fawad Khan.</p>
+                         <a href="../movie details/dramadetail.html" class="btn btn-search w-100">Watch Now</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Drama Card 3 -->
+            <div class="col">
+                <div class="card h-100 bg-dark text-light border-0 shadow">
+                    <img src="assets/images/mere pas tum ho.webp" class="card-img-top h-100" alt="Mere Paas Tum Ho">
+                    <div class="card-body">
+                        <h5 class="card-title">Mere Paas Tum Ho</h5>
+                        <p class="card-text">A blockbuster drama starring Humayun Saeed, Ayeza Khan, and Adnan Siddiqui.
+                        </p>
+                         <a href="../movie details/dramadetail.html" class="btn btn-search w-100">Watch Now</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Drama Card 4 -->
+            <div class="col">
+                <div class="card h-100 bg-dark text-light border-0 shadow">
+                    <img src="assets/images/suno chnada.webp" class="card-img-top h-100" alt="Suno Chanda">
+                    <div class="card-body">
+                        <h5 class="card-title">Suno Chanda</h5>
+                        <p class="card-text">A light-hearted family comedy starring Iqra Aziz and Farhan Saeed.</p>
+                         <a href="../movie details/dramadetail.html" class="btn btn-search w-100">Watch Now</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Drama Card 5 -->
+            <div class="col">
+                <div class="card h-100 bg-dark text-light border-0 shadow">
+                    <img src="assets/images/alif.webp" class="card-img-top h-100" alt="Alif">
+                    <div class="card-body">
+                        <h5 class="card-title">Alif</h5>
+                        <p class="card-text">A spiritual journey starring Hamza Ali Abbasi and Sajal Aly, beautifully
+                            directed.</p>
+                         <a href="../movie details/dramadetail.html" class="btn btn-search w-100">Watch Now</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Drama Card 6 -->
+            <div class="col">
+                <div class="card h-100 bg-dark text-light border-0 shadow">
+                    <img src="assets/images/ehde wafap 1.webp" class="card-img-top" alt="Ehd-e-Wafa">
+                    <div class="card-body">
+                        <h5 class="card-title">Ehd-e-Wafa</h5>
+                        <p class class="card-text">A tale of friendship and patriotism starring Ahad Raza Mir, Osman
+                            Khalid Butt, and others.</p>
+                         <a href="../movie details/dramadetail.html" class="btn btn-search w-100">Watch Now</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Drama Card 7 -->
+            <div class="col">
+                <div class="card h-100 bg-dark text-light border-0 shadow">
+                    <img src="assets/images/humraz.webp" class="card-img-top h-100" alt="Humraz">
+                    <div class="card-body">
+                        <h5 class="card-title">Humraz</h5>
+                        <p class="card-text">A romantic drama starring Hira Mani and Affan Waheed, full of emotions and
+                            twists.</p>
+                         <a href="../movie details/dramadetail.html" class="btn btn-search w-100">Watch Now</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Drama Card 8 -->
+            <div class="col">
+                <div class="card h-100 bg-dark text-light border-0 shadow">
+                    <img src="assets/images/tere bin.webp" class="card-img-top h-100" alt="Tere Bin">
+                    <div class="card-body">
+                        <h5 class="card-title">Tere Bin</h5>
+                        <p class="card-text">A spiritual love story starring Imran Abbas and Sadia Khan, with a powerful
+                            message.</p>
+                         <a href="../movie details/dramadetail.html" class="btn btn-search w-100">Watch Now</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Drama Card 9 -->
+            <div class="col">
+                <div class="card h-100 bg-dark text-light border-0 shadow">
+                    <img src="assets/images/ishq murshid.webp" class="card-img-top" alt="Ishq Murshid">
+                    <div class="card-body">
+                        <h5 class="card-title">Ishq murshid</h5>
+                        <p class="card-text">A gripping drama starring Faisal Qureshi and Ushna Shah, full of suspense
+                            and intrigue.</p>
+                         <a href="../movie details/dramadetail.html" class="btn btn-search w-100">Watch Now</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Drama Card 10 -->
+            <div class="col">
+                <div class="card h-100 bg-dark text-light border-0 shadow">
+                    <img src="assets/images/raz e ulfat.webp" class="card-img-top h-100" alt="Raz e ulfat">
+                    <div class="card-body">
+                        <h5 class="card-title">Raz e ulfat</h5>
+                        <p class="card-text">A powerful period drama set during the partition, starring Sanam Baloch and
+                            Fawad Khan.</p>
+                         <a href="../movie details/dramadetail.html" class="btn btn-search w-100">Watch Now</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Drama Card 11 -->
+            <div class="col">
+                <div class="card h-100 bg-dark text-light border-0 shadow">
+                    <img src="assets/images/pari zad.webp" class="card-img-top h-100" alt="Parizad">
+                    <div class="card-body">
+                        <h5 class="card-title">Parizad</h5>
+                        <p class="card-text">A drama highlighting social issues, starring Ahsan Khan, Samiya Mumtaz, and
+                            Urwa Hocane.</p>
+                         <a href="../movie details/dramadetail.html" class="btn btn-search w-100">Watch Now</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Drama Card 12 -->
+            <div class="col">
+                <div class="card h-100 bg-dark text-light border-0 shadow">
+                    <img src="assets/images/piyary afzal.webp" class="card-img-top" alt="Piyary Afzal">
+                    <div class="card-body">
+                        <h5 class="card-title">Piyara Afzal</h5>
+                        <p class="card-text">A unique love story starring Imran Ashraf and Iqra Aziz, acclaimed for its
+                            performances.</p>
+                         <a href="../movie details/dramadetail.html" class="btn btn-search w-100">Watch Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Optional: Footer -->
+    <footer class="custom-footer bg-dark text-light pt-4 pb-2 mt-5"
+        style="background: linear-gradient(90deg, #2d0000 0%, #1a1a1a 100%); border-top: 2px solid  #ff1a1a;">
+        <div class="container">
+            <div class="row justify-content-center text-center">
+                <div class="col-12 mb-3">
+                    <!-- Logo with text -->
+                    <span style="font-size:2.5rem; color:#ffd600; vertical-align:middle;">🎬</span>
+                    <span class="fw-bold"
+                        style="color: #ff1a1a; font-size:2rem; font-family:'Bebas Neue',sans-serif; vertical-align:middle; letter-spacing:2px;">Cinema
+                        PK</span>
+                    <p style="font-size:1rem; color:#ffd600; margin-top:8px;">Pakistani Movies, Dramas, Songs & Cartoons
+                    </p>
+                </div>
+                <div class="col-12 col-md-10 mb-3">
+                    <div class="d-flex flex-wrap justify-content-center" id="footer-links">
+                        <div>
+                            <h6 class="text-uppercase mb-2">Browse</h6>
+                            <ul class="list-unstyled mb-0">
+                                <li><a href="movies.html" class="text-light text-decoration-none">Movies</a></li>
+                                <li><a href="dramas.html" class="text-light text-decoration-none">Dramas</a></li>
+                                <li><a href="songs.html" class="text-light text-decoration-none">Songs</a></li>
+                                <li><a href="cartoons.html" class="text-light text-decoration-none">Cartoons</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h6 class="text-uppercase mb-2">Company</h6>
+                            <ul class="list-unstyled mb-0">
+                                <li><a href="about.html" class="text-light text-decoration-none" target="_blank">About
+                                        Us</a></li>
+                                <li><a href="contact.html" class="text-light text-decoration-none"
+                                        target="_blank">Contact Us</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h6 class="text-uppercase mb-2">Legal</h6>
+                            <ul class="list-unstyled mb-0">
+                                <li><a href="#" class="text-light text-decoration-none">Terms of Use</a></li>
+                                <li><a href="#" class="text-light text-decoration-none">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h6 class="text-uppercase mb-2">Follow Us</h6>
+                             <ul class="list-unstyled mb-0 d-flex justify-content-center">
+                                <li><a href="https://www.facebook.com/" target="_blank" class="text-light text-decoration-none"><i
+                                            class="fa-brands fa-facebook"></i></a></li>
+                                <li><a href="https://www.instagram.com/" target="_blank" class="text-light text-decoration-none"><i
+                                            class="fa-brands fa-instagram"></i></a></li>
+                                <li><a href="https://www.linkedin.com/" target="_blank" class="text-light text-decoration-none"><i
+                                            class="fa-brands fa-linkedin-in"></i></a></li>
+                                <li><a href="https://www.whatsapp.com/" target="_blank" class="text-light text-decoration-none"><i
+                                            class="fa-brands fa-whatsapp"></i></a></li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-secondary">
+            <div class="text-center" style="font-size:0.95rem;">
+                © 2025 Cinema PK. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Show modals on button click
+        $(document).ready(function () {
+            $('a[href="#login"]').click(function (e) {
+                e.preventDefault();
+                $('#login').modal('show');
+            });
+            $('a[href="#signup"]').click(function (e) {
+                e.preventDefault();
+                $('#signup').modal('show');
+            });
+            $('#signup').modal('show');
+        });
+        ;
+    </script>
+</body>
+
+</html>

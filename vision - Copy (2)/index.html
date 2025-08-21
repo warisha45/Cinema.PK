@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cinema PK</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="assets/images/favicon-16x16.png">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+
+<body class="bg-black text-light">
+    <!-- Header & Navbar -->
+    <header>
+        <nav class="navbar navbar-expand-lg custom-navbar">
+            <div class="container-fluid">
+                <a class="navbar-brand d-flex align-items-center" href="index.html">
+                    <!-- Simple cinema icon using emoji or SVG -->
+                    <span style="font-size:2rem; color:#ffd600; margin-right:8px;">🎬</span>
+                    <span data-key="channels" class="cinema-logo-text">Cinema PK</span>
+                </a>
+                <div class="container2">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Search movies, dramas, songs..." />
+                        <button onclick="searchContent()"><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="results" id="results"></div>
+                </div>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarHeader">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <!-- Google Translate Hidden Widget -->
+                <div id="google_translate_element"></div>
+                <!-- <div class="collapse navbar-collapse" id="navbarHeader">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-light" href="#" id="languageDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false" id="google_translate_element">
+                                Select Language
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-dark me-3" aria-labelledby="languageDropdown">
+                                
+                                <li><a class="dropdown-item language-option" href="#" data-lang="en">English</a></li>
+                                <li><a class="dropdown-item language-option" href="#" data-lang="ur">Urdu</a></li>
+                                <li><a class="dropdown-item language-option" href="#" data-lang="fr">French</a></li>
+                                <li><a class="dropdown-item language-option" href="#" data-lang="es">Spanish</a></li>
+                                <li><a class="dropdown-item language-option" href="#" data-lang="ru">Russian</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div> -->
+                <div class="collapse navbar-collapse" id="navbarHeader">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-light" href="#" id="categoryDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Menu
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="categoryDropdown">
+                                <li><a class="dropdown-item" href="index.html">Home</a></li>
+                                <li><a class="dropdown-item" href="subscription/subscribe.html">Subscribe</a></li>
+                                <li><a class="dropdown-item" href="about/about.html">About us</a></li>
+                                <li><a class="dropdown-item" href="contact us/contact.html">Contact us</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="collapse navbar-collapse" id="navbarHeader">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-light" href="#" id="categoryDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Categories
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="categoryDropdown">
+                                <li><a class="dropdown-item" href="catagory/movies.html">Movies</a></li>
+                                <li><a class="dropdown-item" href="catagory/dramas.html">Dramas</a></li>
+                                <li><a class="dropdown-item" href="catagory/songs.html">Songs</a></li>
+                                <li><a class="dropdown-item" href="catagory/cartoons.html">Animated Cartoons</a></li>
+                            </ul>
+                        </li>
+                        <!-- Login/Sign Up Dropdown -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-light" href="#" id="accountDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Account
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end"
+                                aria-labelledby="accountDropdown">
+                                <li>
+                                    <a class="dropdown-item" href="#" data-bs-toggle="modal"
+                                        data-bs-target="#login">Login</a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#" data-bs-toggle="modal"
+                                        data-bs-target="#signup">Sign Up</a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="login" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content bg-black text-light">
+                <div class="modal-header">
+                    <h5 class="modal-title" style="color:#ffd600;">Login</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form action="https://formsubmit.co/aliyanamir911@gmail.com" method="POST">
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">Email address</label>
+                            <input type="email" class="form-control" id="loginEmail"
+                                style="background-color:#2f2f2f; color:#fff;" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="loginPassword"
+                                style="background-color:#2f2f2f; color:#fff;" required>
+                        </div>
+                        <button type="submit" class="btn" style="background-color: #ff1a1a; color:#fff;">Login</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal fade" id="signup" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content bg-black text-light">
+                <div class="modal-header">
+                    <h5 class="modal-title" style="color:#ffd600;">Sign Up</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form action="https://formsubmit.co/aliyanamir911@gmail.com" method="POST">
+                        <div class="mb-3">
+                            <label for="signupName" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="signupName"
+                                style="background-color:#2f2f2f; color:#fff;" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="signupEmail" class="form-label">Email address</label>
+                            <input type="email" class="form-control" id="signupEmail"
+                                style="background-color:#2f2f2f; color:#fff;">
+                        </div>
+                        <div class="mb-3">
+                            <label for="signupPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="signupPassword"
+                                style="background-color:#2f2f2f; color:#fff;" required>
+                        </div>
+                        <button type="submit" class="btn" style="background-color:#ffd600; color:#000;">Sign Up</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="background-image"></div>
+
+    <div class="universe-container">
+        <div class="dimensional-overlay"></div>
+        <div class="warp-effect"></div>
+        
+        <div class="particle-system" id="particleSystem"></div>
+
+        <div class="holographic-title">
+            <h1>Cinema PK</h1>
+            <p>Watch Movies, Dramas, Animated Cartoons, Listen Songs On Cinema PK</p>
+        </div>
+
+        <div class="dimension-layer dimension-1">
+            <div class="slider-sphere">
+                <div class="image-cube cube-1">
+                    <div class="cube-face" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')"></div>
+                </div>
+                <div class="image-cube cube-2">
+                    <div class="cube-face" style="background-image: url('https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')"></div>
+                </div>
+                <div class="image-cube cube-3">
+                    <div class="cube-face" style="background-image: url('https://images.unsplash.com/photo-1439066615861-d1af74d74000?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')"></div>
+                </div>
+                <div class="image-cube cube-4">
+                    <div class="cube-face" style="background-image: url('https://images.unsplash.com/photo-1501594907352-04cda38ebc29?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')"></div>
+                </div>
+                <div class="image-cube cube-5">
+                    <div class="cube-face" style="background-image: url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')"></div>
+                </div>
+                <div class="image-cube cube-6">
+                    <div class="cube-face" style="background-image: url('https://images.unsplash.com/photo-1426604966848-d7adac402bff?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dimension-layer dimension-2">
+            <div class="slider-sphere">
+                <div class="image-cube">
+                    <div class="cube-face" style="background-image: url('https://images.unsplash.com/photo-1541961017774-22349e4a1262?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dimension-layer dimension-3">
+            <div class="slider-sphere">
+                <div class="image-cube">
+                    <div class="cube-face" style="background-image: url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dimension-layer dimension-4">
+            <div class="slider-sphere">
+                <div class="image-cube">
+                    <div class="cube-face" style="background-image: url('https://images.unsplash.com/photo-1520637836862-4d197d17c155?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dimension-layer dimension-5">
+            <div class="slider-sphere">
+                <div class="image-cube">
+                    <div class="cube-face" style="background-image: url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="speed-controls">
+        <button class="speed-btn" onclick="setUniverseSpeed('slow')" title="Slow Universe">🐌</button>
+        <button class="speed-btn active" onclick="setUniverseSpeed('normal')" title="Normal Universe">⚡</button>
+        <button class="speed-btn" onclick="setUniverseSpeed('fast')" title="Fast Universe">🚀</button>
+        <button class="speed-btn" onclick="toggleWarp()" title="Warp Mode">🌀</button>
+    </div>
+    <!-- Channels Section -->
+    <section data-aos="fade-up" class="container my-5" id="container">
+        <h2 class="mb-4 text-center"
+            style="color:#ffd600; font-family:'Bebas Neue',sans-serif; font-size:2.2rem; letter-spacing:2px;">Channels
+        </h2>
+        <div class="row d-flex justify-content-center">
+            <div class="col"><img src="assets/images/ARY.webp" alt="" class="circle-img"></div>
+            <div class="col"><img src="assets/images/GEO.webp" alt="" class="circle-img" id="img3"></div>
+            <div class="col"><img src="assets/images/HUM.webp" alt="" class="circle-img" id="img2"></div>
+            <div class="col"><img src="assets/images/ptv.webp" alt="" class="circle-img" id="img2"></div>
+        </div>
+    </section>
+
+    <!-- Movies Section -->
+    <section data-aos="fade-up" class="container" id="section3">
+        <div class="d-flex justify-content-between">
+            <h2 class="mb-4 text-start"
+                style="color: #ff1a1a; font-family:'Bebas Neue',sans-serif; font-size:2.5rem; letter-spacing:2px;">
+                Movies
+            </h2>
+            <a href="catagory/movies.html"><button class="button1">View More</button></a>
+        </div>
+        <div class="row row-cols-1 row-cols-md-3 gx-5 gy-5" style="width: fit-content;">
+            <!-- Card 1 -->
+            <div class="col">
+                <div class="card h-75 bg-dark text-light border-0 shadow">
+                    <img src="assets/images/wrong numberp1.jpeg" class="card-img-top w-100" alt="Wrong Number">
+                    <div class="card-body">
+                        <h5 class="card-title">Wrong Number</h5>
+                        <p class="card-text">A romantic musical with stunning visuals and a star-studded cast.A romantic
+                            musical with stunning visuals and a star-studded cast.</p>
+                        <a href="javascript:void(0);" class="btn btn-search w-100"
+                            onclick="openTrailer('https://www.youtube.com/embed/C9XCwJsZ-aI?si=dFvHLlapi6b5XSBM')"
+                            id="btn-search">Watch
+                            Now</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="col">
+                <div class="card h-75 bg-dark text-light border-0 shadow">
+                    <img src="assets/images/ksl 1.webp" class="card-img-top" alt="Karachi sa Lahore">
+                    <div class="card-body">
+                        <h5 class="card-title">Karachi sa Lahore</h5>
+                        <p class="card-text">A patriotic drama comedy about 4 freinds going to by road trip karachi sa
+                            lahore, starring ayesha omer
+                            yasir hussain.</p>
+                        <a href="javascript:void(0);" class="btn btn-search w-100"
+                            onclick="openTrailer('https://www.youtube.com/embed/x8BLEBqf7-c?si=aZZiNaU_pjLAZhpR')">Watch
+                            Now</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="col mb-0">
+                <div class="card h-75 bg-dark text-light border-0 shadow">
+                    <img src="assets/images/lahore 1.webp" class="card-img-top w-100" alt="Lahore sa agay">
+                    <div class="card-body">
+                        <h5 class="card-title">Lahore sa Agay</h5>
+                        <p class="card-text">A hilarious comedy and suspense and a road trip movie with friendship,
+                            love, and adventure. One of Pakistan’s
+                            biggest hits!</p>
+                        <a href="javascript:void(0);" class="btn btn-search w-100"
+                            onclick="openTrailer('https://www.youtube.com/embed/Ic3FL7-jRSg?si=L9VRy0GNsDU1qGmi')">Watch
+                            Now</a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="section4">
+        <h3 class="text-center mb-5 mt-0" style="color: #ff1a1a;">Latest Trailers</h3>
+        <div class="container" style="display: flex; gap: 20px; flex-wrap: wrap;" data-aos="fade-up">
+            <div style="flex: 1 1 300px;">
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/zs6ZU0QyfxE?si=6ueDZFtukrYza9LI"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <p style="color: #fff;">Daghabaaz dil official trailer</p>
+            </div>
+            <div style="flex: 1 1 300px;">
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/XnKSX-v3ADE?si=grBVug5J9NoQQeJP"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <p style="color: #fff;">College gate official trailer</p>
+            </div>
+            <div style="flex: 1 1 300px;">
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/qTgYabD9V6w?si=zzqM4tJO-xIwBuSg"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <p style="color: #fff;">Ruhposh offical trailer</p>
+            </div>
+            <div style="flex: 1 1 300px;">
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/f8IQfwadVGw?si=z3h0YUAx6GHcIssW"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <p style="color: #fff;">Queid e Azam Zindabad official trailer</p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Dramas Section -->
+    <section data-aos="fade-up" class="container" id="section5">
+        <div class="d-flex justify-content-between">
+            <h2 class="mb-4 text-start"
+                style="color: #ff1a1a; font-family:'Bebas Neue',sans-serif; font-size:2.5rem; letter-spacing:2px;">
+                Dramas
+            </h2>
+            <a href="catagory/dramas.html"><button class="button1">View More</button></a>
+        </div>
+        <div class="row row-cols-1 row-cols-md-3 gx-5 gy-5">
+            <!-- Drama Card 1 -->
+            <div class="col">
+                <div class="card h-75 bg-dark text-light border-0 shadow">
+                    <img src="assets/images/kabhi ma kabhi tm.webp" class="card-img-top" alt="Kabhi ma kabhi tum">
+                    <div class="card-body">
+                        <h5 class="card-title">Kabhi ma Kabhi tum</h5>
+                        <p class="card-text">A legendary romantic drama starring Mahira Khan and Fawad Khan, loved
+                            across.</p>
+                        <a href="javascript:void(0);" class="btn btn-search w-100"
+                            onclick="openTrailer('https://www.youtube.com/embed/HNHMRb18kUA')">Watch Now</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Drama Card 2 -->
+            <div class="col">
+                <div class="card h-75 bg-dark text-light border-0 shadow">
+                    <img src="assets/images/zindagi gulzar ha.webp" class="card-img-top" alt="Zindagi Gulzar Hai">
+                    <div class="card-body">
+                        <h5 class="card-title">Zindagi Gulzar Hai</h5>
+                        <p class="card-text">A story of hope and resilience starring Sanam Saeed and Fawad Khan.</p>
+                        <a href="javascript:void(0);" class="btn btn-search w-100"
+                            onclick="openTrailer('https://www.youtube.com/embed/HNHMRb18kUA')">Watch Now</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Drama Card 3 -->
+            <div class="col">
+                <div class="card h-75 bg-dark text-light border-0 shadow">
+                    <img src="assets/images/mere pas tum ho.webp" class="card-img-top" alt="Mere Paas Tum Ho">
+                    <div class="card-body">
+                        <h5 class="card-title">Mere Paas Tum Ho</h5>
+                        <p class="card-text">A blockbuster drama starring Humayun Saeed, Ayeza Khan, and Adnan Siddiqui.
+                        </p>
+                        <a href="javascript:void(0);" class="btn btn-search w-100"
+                            onclick="openTrailer('https://www.youtube.com/embed/HNHMRb18kUA')">Watch Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="section6">
+        <h3 class="text-center mb-5 mt-5" style="color: #ff1a1a;">Latest Promos</h3>
+        <div class="container" style="display: flex; gap: 20px; flex-wrap: wrap;" data-aos="fade-up">
+            <div style="flex: 1 1 300px;">
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/FIlSY0TBsQk?si=yLY4xhKav-kg3PZw"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <p style="color: #fff;">Meem se muhabbat promo </p>
+            </div>
+            <div style="flex: 1 1 300px;">
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/v0tYxtMeL10?si=j3oJlQqMipQ01Hj_"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <p style="color: #fff;">Main manto nhi hoon promo</p>
+            </div>
+            <div style="flex: 1 1 300px;">
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/8rvwZHq9jco?si=BGfyZXdPyk44nIG3"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <p style="color: #fff;">Peer e kamil promo</p>
+            </div>
+            <div style="flex: 1 1 300px;">
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/Wf7Erj3l4Q8?si=lpduG0FunXVPo-Xi"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <p style="color: #fff;">Shamsheer promo</p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Songs Section -->
+    <section data-aos="fade-up" class="container my-5" id="section7">
+        <div class="d-flex justify-content-between">
+            <h2 class="mb-4 text-start"
+                style="color: #ff1a1a; font-family:'Bebas Neue',sans-serif; font-size:2.5rem; letter-spacing:2px;">Songs
+            </h2>
+            <a href="catagory/songs.html"><button class="button1">View More</button></a>
+        </div>
+        <div class="row row-cols-1 row-cols-md-3 gx-5 gy-5">
+            <!-- Song Card 1 -->
+            <div class="col">
+                <div class="card h-100 bg-dark text-light border-0 shadow">
+                    <img src="assets/song images/afreen.webp" class="card-img-top h-100" alt="Afreen Afreen">
+                    <div class="card-body">
+                        <h5 class="card-title">Afreen Afreen</h5>
+                        <p class="card-text">A soulful Coke Studio hit by Rahat Fateh Ali Khan and Momina Mustehsan.</p>
+                        <a href="javascript:void(0);" class="btn btn-search w-100"
+                            onclick="openTrailer('https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/289426113&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true')">Listen
+                            now</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Song Card 2 -->
+            <div class="col">
+                <div class="card h-100 bg-dark text-light border-0 shadow">
+                    <img src="assets/song images/tajdare haram.webp" class="card-img-top h-100" alt="Tajdar-e-Haram">
+                    <div class="card-body">
+                        <h5 class="card-title">Tajdar-e-Haram</h5>
+                        <p class="card-text">A spiritual classic beautifully performed by Atif Aslam in Coke Studio.</p>
+                        <a href="javascript:void(0);" class="btn btn-search w-100"
+                            onclick="openTrailer('https://www.youtube.com/embed/a18py61_F_w?si=w_df4HAFF72kN-Lh')">Listen
+                            now</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Song Card 3 -->
+            <div class="col">
+                <div class="card h-100 bg-dark text-light border-0 shadow">
+                    <img src="assets/song images/pasoori.webp" class="card-img-top h-100" alt="Pasoori">
+                    <div class="card-body">
+                        <h5 class="card-title">Pasoori</h5>
+                        <p class="card-text">A viral Coke Studio sensation by Ali Sethi and Shae Gill, blending folk and
+                            pop.</p>
+                        <a href="javascript:void(0);" class="btn btn-search w-100"
+                            onclick="openTrailer('https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1211338369&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true')">Listen
+                            now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="section8">
+        <h3 class="text-center mb-5 mt-5" style="color: #ff1a1a;">Play songs</h3>
+        <div class="container" style="display: flex; gap: 20px; flex-wrap: wrap;" data-aos="fade-up">
+            <div style="flex: 1 1 300px;">
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/687B6H5KbPw?si=7IByu7gBoGM8g-Yf"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <p style="color: #fff;">Ruhposh OST </p>
+            </div>
+            <div style="flex: 1 1 300px;">
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/B-J_PuEhyOM?si=7nPtmtwZFIVE0auC"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <p style="color: #fff;">Rafta Rafta full song</p>
+            </div>
+            <div style="flex: 1 1 300px;">
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/7UpNiTap4m8?si=2NdmqR9XeScOxIKw"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <p style="color: #fff;">Paharo ki kasam full song</p>
+            </div>
+            <div style="flex: 1 1 300px;">
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/33afhHzZyWA?si=ZdDi9DrrlV31zw9P"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <p style="color: #fff;">Saiyara full song</p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Animated Cartoons Section -->
+    <section data-aos="fade-up" class="container my-5" id="section9">
+        <div class="d-flex justify-content-between">
+            <h2 class="mb-4 text-start"
+                style="color: #ff1a1a; font-family:'Bebas Neue',sans-serif; font-size:2.5rem; letter-spacing:2px;">
+                Animated Cartoons
+            </h2>
+            <a href="catagory/cartoons.html"><button class="button1">View More</button></a>
+        </div>
+        <div class="row row-cols-1 row-cols-md-3 gx-5 gy-5">
+            <!-- Animated Card 1 -->
+            <div class="col">
+                <div class="card h-75 bg-dark text-light border-0 shadow">
+                    <img src="assets/animated images/3 bhadur.webp" class="card-img-top" alt="3 Bahadur">
+                    <div class="card-body">
+                        <!-- <h5 class="card-title">3 Bahadur</h5> -->
+                        <p class="card-text">Pakistan's first full-length animated feature about three brave kids
+                            fighting evil in their.</p>
+                        <a href="javascript:void(0);" class="btn btn-search w-100 mb-0"
+                            onclick="openTrailer('https://geo.dailymotion.com/player.html?video=x8n239s')">Watch Now</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Animated Card 2 -->
+            <div class="col">
+                <div class="card h-75 bg-dark text-light border-0 shadow">
+                    <img src="assets/animated images/3 bhadur 2.webp" class="card-img-top"
+                        alt="3 Bahadur: The Revenge of Baba Balaam">
+                    <div class="card-body">
+                        <!-- <h5 class="card-title">3 Bahadur: The Revenge of Baba Balaam</h5> -->
+                        <p class="card-text">The sequel to 3 Bahadur, with new adventures and more action for the
+                            heroic.</p>
+                        <a href="javascript:void(0);" class="btn btn-search w-100"
+                            onclick="openTrailer('https://geo.dailymotion.com/player.html?video=x8l3eny')">Watch Now</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Animated Card 3 -->
+            <div class="col">
+                <div class="card h-75 bg-dark text-light border-0 shadow">
+                    <img src="assets/animated images/3 bhadur 3.webp" class="card-img-top"
+                        alt="3 Bahadur: Rise of the Warriors">
+                    <div class="card-body">
+                        <!-- <h5 class="card-title">3 Bahadur: Rise of the Warriors</h5> -->
+                        <p class="card-text">The third installment of the 3 Bahadur series, featuring new characters and
+                            epic.</p>
+                        <a href="javascript:void(0);" class="btn btn-search w-100"
+                            onclick="openTrailer('https://geo.dailymotion.com/player.html?video=x8n239s')">Watch
+                            Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="section8">
+        <h3 class="text-center mb-5 mt-5" style="color: #ff1a1a;">Watch cartoons</h3>
+        <div class="container" style="display: flex; gap: 20px; flex-wrap: wrap;" data-aos="fade-up">
+            <div style="flex: 1 1 300px;">
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/hJnAHzo4-KI?si=OrQg2aCe1soFVSuN"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <p style="color: #fff;">Hoppers Official Trailer </p>
+            </div>
+            <div style="flex: 1 1 300px;">
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/HXuUqqS7Hlo?si=3bdiLLclN0VGTmWE"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <p style="color: #fff;">Smart Rabbit Momo official trailer</p>
+            </div>
+            <div style="flex: 1 1 300px;">
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/d_m_5qYb0DQ?si=l_0_i663HJe2X_7J"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <p style="color: #fff;">Tick Tock Official Trailer</p>
+            </div>
+            <div style="flex: 1 1 300px;">
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/Rad_Lwc2-Y4?si=gKGmmhe7jDHPXwyp"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <p style="color: #fff;">Saiyara full song</p>
+            </div>
+        </div>
+
+    </section>
+    <!-- Optional: Footer -->
+    <footer data-aos="fade-up" class="custom-footer bg-dark text-light pt-4 pb-2 mt-5"
+        style="background: linear-gradient(90deg, #2d0000 0%, #1a1a1a 100%); border-top: 2px solid  #ff1a1a;">
+        <div class="container">
+            <div class="row justify-content-center text-center">
+                <div class="col-12 mb-3">
+                    <!-- Logo with text -->
+                    <a href="index.html" style="text-decoration: none;"><span
+                            style="font-size:2.5rem; color:#ffd600; vertical-align:middle;">🎬</span>
+                        <span class="fw-bold"
+                            style="color: #ff1a1a; font-size:2rem; font-family:'Bebas Neue',sans-serif; vertical-align:middle; letter-spacing:2px;">Cinema
+                            PK</span></a>
+                    <p style="font-size:1rem; color:#ffd600; margin-top:8px;">Pakistani Movies, Dramas, Songs & Cartoons
+                    </p>
+                </div>
+                <div class="col-12 col-md-10 mb-3">
+                    <div class="d-flex flex-wrap justify-content-center" id="footer-links">
+                        <div>
+                            <h6 class="text-uppercase mb-2">Browse</h6>
+                            <ul class="list-unstyled mb-0">
+                                <li><a href="catagory/movies.html" class="text-light text-decoration-none">Movies</a>
+                                </li>
+                                <li><a href="catagory/dramas.html" class="text-light text-decoration-none">Dramas</a>
+                                </li>
+                                <li><a href="catagory/songs.html" class="text-light text-decoration-none">Songs</a></li>
+                                <li><a href="catagory/cartoons.html"
+                                        class="text-light text-decoration-none">Cartoons</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h6 class="text-uppercase mb-2">Company</h6>
+                            <ul class="list-unstyled mb-0">
+                                <li><a href="about/about.html" class="text-light text-decoration-none"
+                                        target="_blank">About
+                                        Us</a></li>
+                                <li><a href="contact us/contact.html" class="text-light text-decoration-none"
+                                        target="_blank">Contact Us</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h6 class="text-uppercase mb-2">Legal</h6>
+                            <ul class="list-unstyled mb-0">
+                                <li><a href="#" class="text-light text-decoration-none">Terms of Use</a></li>
+                                <li><a href="#" class="text-light text-decoration-none">Privacy Policy</a></li>
+                                <li><a href="contact us/creator.html" class="text-light text-decoration-none">Become a
+                                        Creator</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h6 class="text-uppercase mb-2">Follow Us</h6>
+                            <ul class="list-unstyled mb-0 d-flex justify-content-center">
+                                <li><a href="https://www.facebook.com/" target="_blank"
+                                        class="text-light text-decoration-none"><i
+                                            class="fa-brands fa-facebook"></i></a></li>
+                                <li><a href="https://www.instagram.com/" target="_blank"
+                                        class="text-light text-decoration-none"><i
+                                            class="fa-brands fa-instagram"></i></a></li>
+                                <li><a href="https://www.linkedin.com/" target="_blank"
+                                        class="text-light text-decoration-none"><i
+                                            class="fa-brands fa-linkedin-in"></i></a></li>
+                                <li><a href="https://www.whatsapp.com/" target="_blank"
+                                        class="text-light text-decoration-none"><i
+                                            class="fa-brands fa-whatsapp"></i></a></li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-secondary">
+            <div class="text-center" style="font-size:0.95rem;">
+                © 2025 Cinema PK. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Show modals on button click
+        $(document).ready(function () {
+            $('a[href="#login"]').click(function (e) {
+                e.preventDefault();
+                $('#login').modal('show');
+            });
+            $('a[href="#signup"]').click(function (e) {
+                e.preventDefault();
+                $('#signup').modal('show');
+            });
+            $('#signup').modal('show');
+        });
+        ;
+    </script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+    <div id="trailerModal"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#000000cc; justify-content:center; align-items:center; z-index:9999;">
+        <iframe id="trailerFrame" width="80%" height="450" frameborder="0" allowfullscreen></iframe>
+    </div>
+
+    <script>
+        function openTrailer(link) {
+            const modal = document.getElementById('trailerModal');
+            const frame = document.getElementById('trailerFrame');
+            modal.style.display = "flex";
+            frame.src = link;
+        }
+
+        document.getElementById('trailerModal').addEventListener('click', function () {
+            this.style.display = "none";
+            document.getElementById('trailerFrame').src = "";
+        });
+    </script>
+    <script>
+        const data = [
+            { title: "The Legend of Maula Jatt", type: "Movie", image: "../assets/images/maula jutt.jpeg" },
+            { title: "Kabhi Maa Kabhi Tum", type: "Drama", image: "../assets/images/maula jutt.jpeg" },
+            { title: "Meem Se Mohabbat", type: "Drama", image: "../assets/images/maula jutt.jpeg" },
+            { title: "JPNA", type: "Movie", image: "../assets/images/maula jutt.jpeg" },
+            { title: "3 Bahadur", type: "Cartoon", image: "../assets/images/maula jutt.jpeg" }
+        ];
+
+        function searchContent() {
+            const input = document.getElementById("searchInput").value.toLowerCase();
+            const results = document.getElementById("results");
+            results.innerHTML = "";
+
+            const filtered = data.filter(item => item.title.toLowerCase().includes(input));
+
+            if (filtered.length === 0) {
+                results.innerHTML = `<p style='text-align:center; color:#aaa;'>No results found.</p>`;
+                return;
+            }
+
+            filtered.forEach(item => {
+                results.innerHTML += `
+          <div class="card">
+            <img src="${item.image}" alt="${item.title}" />
+            <h3>${item.title}</h3>
+            <p>${item.type}</p>
+          </div>
+        `;
+            });
+        }
+    </script>
+    <!-- Google Translate Script -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,ur,fr,es,ru',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript"
+        src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+   <script>
+        const carousel = document.getElementById('carousel');
+        let isReversed = false;
+
+        function pauseCarousel() {
+            carousel.style.animationPlayState = 'paused';
+        }
+
+        function playCarousel() {
+            carousel.style.animationPlayState = 'running';
+        }
+
+        function reverseCarousel() {
+            isReversed = !isReversed;
+            carousel.style.animationDirection = isReversed ? 'reverse' : 'normal';
+        }
+
+        function setSpeed(speed) {
+            carousel.style.animationDuration =
+                speed === 'slow' ? '25s' : speed === 'fast' ? '8s' : '15s';
+            document.querySelectorAll('.speed-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`.speed-btn[onclick="setSpeed('${speed}')"]`).classList.add('active');
+        }
+    </script>
+     <script>
+        // Particle system
+        function createParticles() {
+            const particleSystem = document.getElementById('particleSystem');
+            
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = Math.random() * 4 + 1;
+                const left = Math.random() * 100;
+                const delay = Math.random() * 20;
+                
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = left + '%';
+                particle.style.animationDelay = delay + 's';
+                
+                particleSystem.appendChild(particle);
+            }
+        }
+
+        // Speed control
+        let currentSpeed = 'normal';
+        let warpMode = false;
+
+        function setUniverseSpeed(speed) {
+            const universe = document.querySelector('.universe-container');
+            const spheres = document.querySelectorAll('.slider-sphere');
+            const cubes = document.querySelectorAll('.image-cube');
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.speed-btn').forEach(btn => {
+                if (btn.textContent.includes('🌀')) return;
+                btn.classList.remove('active');
+            });
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Apply speed
+            switch(speed) {
+                case 'slow':
+                    universe.style.animationDuration = '120s';
+                    spheres.forEach(sphere => sphere.style.animationDuration = '16s');
+                    cubes.forEach(cube => cube.style.animationDuration = '24s');
+                    break;
+                case 'fast':
+                    universe.style.animationDuration = '20s';
+                    spheres.forEach(sphere => sphere.style.animationDuration = '4s');
+                    cubes.forEach(cube => cube.style.animationDuration = '6s');
+                    break;
+                default:
+                    universe.style.animationDuration = '60s';
+                    spheres.forEach(sphere => sphere.style.animationDuration = '8s');
+                    cubes.forEach(cube => cube.style.animationDuration = '12s');
+            }
+        }
+
+        function toggleWarp() {
+            const universe = document.querySelector('.universe-container');
+            const warpBtn = event.target;
+            
+            warpMode = !warpMode;
+            
+            if (warpMode) {
+                universe.style.filter = 'blur(2px) brightness(1.2)';
+                universe.style.animationDuration = '5s';
+                warpBtn.classList.add('active');
+                warpBtn.style.background = 'linear-gradient(45deg, rgba(255,0,255,0.4), rgba(0,255,255,0.3))';
+            } else {
+                universe.style.filter = 'none';
+                setUniverseSpeed(currentSpeed);
+                warpBtn.classList.remove('active');
+                warpBtn.style.background = '';
+            }
+        }
+
+        // Click effects on cubes
+        document.querySelectorAll('.cube-face').forEach(cube => {
+            cube.addEventListener('click', () => {
+                cube.style.transform += ' rotateY(360deg) scale(1.3)';
+                cube.style.filter = 'brightness(1.5) saturate(1.5)';
+                
+                setTimeout(() => {
+                    cube.style.transform = cube.style.transform.replace(' rotateY(360deg) scale(1.3)', '');
+                    cube.style.filter = '';
+                }, 1000);
+            });
+        });
+
+        // Dynamic background color change
+        let colorIndex = 0;
+        const colors = [
+            'radial-gradient(circle at center, #0a0a0a 0%, #000000 100%)',
+            'radial-gradient(circle at center, #1a0a0a 0%, #000000 100%)',
+            'radial-gradient(circle at center, #0a1a0a 0%, #000000 100%)',
+            'radial-gradient(circle at center, #0a0a1a 0%, #000000 100%)',
+            'radial-gradient(circle at center, #1a1a0a 0%, #000000 100%)'
+        ];
+
+        setInterval(() => {
+            colorIndex = (colorIndex + 1) % colors.length;
+            document.body.style.background = colors[colorIndex];
+        }, 15000);
+
+        // Initialize
+        createParticles();
+        
+        // Random title effects
+        setInterval(() => {
+            const title = document.querySelector('.holographic-title h1');
+            title.style.transform = `translateX(-50%) rotateY(${Math.random() * 20 - 10}deg) rotateX(${Math.random() * 10 - 5}deg)`;
+        }, 3000);
+    </script>
+
+</body>
+
+</html>

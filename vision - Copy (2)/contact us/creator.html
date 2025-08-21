@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema PK</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="../assets/images/favicon-16x16.png">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            animation: fade 0.6s ease;
+            opacity: 1;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d0000 100%);
+            color: #ff0000;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            animation: fade 0.6s ease;
+            opacity: 1;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        html {
+            overflow-x: hidden;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d0000 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+
+        .container2 {
+            max-width: 800px;
+            margin: auto;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ff1a1a;
+            margin-bottom: 30px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 5px;
+            padding-top: 5px;
+            justify-content: center;
+        }
+
+        .search-box input {
+            padding: 12px;
+            width: 100%;
+            max-width: 500px;
+            border-radius: 6px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .search-box button {
+            padding: 12px 20px;
+            background: #ff1a1a;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .search-box button:hover {
+            background: #cc0000;
+        }
+
+        .results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #1a1a1a;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: 0 0 10px #ff1a1a55;
+            transform: scale(1.03);
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 8px;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            color: #ff4d4d;
+            margin: 10px 0 5px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        .custom-navbar,
+        .navbar {
+            background: linear-gradient(90deg, #ff1a1a 70%, #2d0000 100%) !important;
+            /* Increased red shade */
+            box-shadow: 0 4px 24px rgba(255, 26, 26, 0.22);
+            /* Slightly stronger shadow */
+            border-bottom: 2px solid #ff1a1a;
+        }
+
+        .navbar,
+        .dropdown-menu,
+        .modal-content {
+            background: linear-gradient(90deg, #2d0000 0%, #000 100%) !important;
+            box-shadow: 0 4px 24px rgba(45, 0, 0, 0.3);
+        }
+
+        .navbar-brand,
+        h2 {
+            font-family: 'Segoe UI', sans-serif;
+            letter-spacing: 2px;
+            color: #ff1a1a !important;
+            text-shadow: 0 2px 8px #000;
+        }
+
+        .btn {
+            border-radius: 20px;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(255, 59, 48, 0.15);
+            transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+            color: #e0e0e0;
+        }
+
+        .btn-search {
+            border-radius: 50px;
+            font-weight: bold;
+            background-color: #ff1a1a;
+            color: #fff;
+            border: none;
+            padding: 0.85rem 2rem;
+            box-shadow: 0 2px 8px rgba(255, 59, 48, 0.18);
+            transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+        }
+
+        .btn-search:hover {
+            background: linear-gradient(90deg, #ffd600 0%, #ff1a1a 100%);
+            color: #000;
+            box-shadow: 0 4px 16px rgba(255, 59, 48, 0.25);
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        .form-control {
+            border-radius: 10px;
+            border: none;
+            background: #2d0000;
+            color: #e0e0e0;
+            box-shadow: 0 2px 8px rgba(255, 59, 48, 0.07);
+            transition: box-shadow 0.2s, background 0.2s;
+        }
+
+        .form-control:focus {
+            background: #440000;
+            outline: none;
+            box-shadow: 0 0 0 2px #ff1a1a;
+            color: #fff;
+        }
+
+        .form-control[type="search"] {
+            background: linear-gradient(90deg, #ff1a1a 0%, #2d0000 100%);
+            color: #e0e0e0;
+            border: none;
+            box-shadow: 0 2px 8px rgba(255, 59, 48, 0.25);
+            font-weight: bold;
+            transition: box-shadow 0.2s, background 0.2s;
+        }
+
+        .form-control[type="search"]:focus {
+            background: linear-gradient(90deg, #ffd6d6 0%, #ff1a1a 100%);
+            color: #000;
+            box-shadow: 0 0 0 2px #ff1a1a;
+            outline: none;
+        }
+
+        .nav-link,
+        .nav-link.dropdown-toggle {
+            color: #e0e0e0 !important;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-link.dropdown-toggle:hover {
+            color: #ff1a1a !important;
+        }
+
+        .dropdown-item {
+            color: #e0e0e0 !important;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background-color: #ff1a1a !important;
+            color: #fff !important;
+        }
+
+        .dropdown-menu {
+            border-radius: 10px;
+            border: none;
+            box-shadow: 0 4px 16px rgba(45, 0, 0, 0.18);
+            background: linear-gradient(90deg, #2d0000 0%, #000 100%) !important;
+        }
+
+        .navbar-brand span {
+            color: #ff1a1a;
+            text-shadow: 1px 1px 8px #000, 0 0 6px #ff1a1a;
+            font-size: 1.5em;
+        }
+
+        .navbar-toggler-icon {
+            color: rgb(0, 255, 21) !important;
+            background-color: #ff1a1a !important;
+            margin-top: 10px !important;
+            border: none !important;
+        }
+
+        h2 {
+            font-weight: bold;
+            color: #ff1a1a !important;
+            text-shadow: 0 2px 8px #000;
+            margin-bottom: 1rem;
+        }
+
+        .modal-content {
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(45, 0, 0, 0.25);
+            border: none;
+            color: #e0e0e0;
+        }
+
+        .cinema-logo-text {
+            font-family: 'Bebas Neue', 'Segoe UI', sans-serif;
+            font-size: 2.2rem;
+            font-weight: bold;
+            letter-spacing: 3px;
+            color: #ffd600;
+            text-shadow: 2px 2px 8px #ff1a1a, 0 0 6px #2d0000;
+        }
+
+
+        .creator-header {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .creator-header h1 {
+            font-size: 3rem;
+            color: #ff1a1a;
+        }
+
+        .creator-header p {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #ffd600;
+        }
+
+        .creator-form {
+            background-color: #1a1a1a;
+            padding: 40px;
+            border-radius: 10px;
+            max-width: 700px;
+            margin: 40px auto;
+            box-shadow: 0 0 10px rgba(255, 26, 26, 0.4);
+        }
+        .creator-form input:hover{
+            outline: 1px solid red;
+        }
+        .form-control:hover{
+            outline: 1px solid red;
+        }
+        textarea:hover{
+            outline: 1px solid red;
+        }
+
+        .creator-form .form-control {
+            background-color: #2c2c2ca1;
+            color: white;
+            border-color: #1a1a1a;
+        }
+
+        .creator-form .form-control:focus {
+            border-color: #ff4c4c;
+            box-shadow: none;
+        }
+
+        #category {
+            background-color:#2c2c2ca1;
+            color: #fff;
+            border-radius: 4px;
+            padding: 8px;
+        }
+
+
+
+        .creator-form button {
+            background-color: #ff1a1a;
+            border: none;
+        }
+
+        .creator-form button:hover {
+            background: linear-gradient(90deg, #ffd600 0%, #ff1a1a 100%);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg custom-navbar">
+            <div class="container-fluid">
+                <a class="navbar-brand d-flex align-items-center" href="../index.html">
+                    <!-- Simple cinema icon using emoji or SVG -->
+                    <span style="font-size:2rem; color:#ffd600; margin-right:8px;">🎬</span>
+                    <span class="cinema-logo-text">Cinema PK</span>
+                </a>
+                <div class="container2">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Search movies, dramas, songs..." />
+                        <button onclick="searchContent()"><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="results" id="results"></div>
+                </div>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarHeader">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarHeader">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-light" href="#" id="categoryDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Menu
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="categoryDropdown">
+                                <li><a class="dropdown-item" href="../index.html">Home</a></li>
+                                <li><a class="dropdown-item" href="../subscription/subscribe.html">Subscribe</a></li>
+                                <li><a class="dropdown-item" href="../about/about.html">About us</a></li>
+                                <li><a class="dropdown-item" href="../contact us/contact.html">Contact us</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="collapse navbar-collapse" id="navbarHeader">
+                    <!-- Category Dropdown -->
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-light" href="#" id="categoryDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Categories
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="categoryDropdown">
+                                <li><a class="dropdown-item" href="../catagory/movies.html">Movies</a></li>
+                                <li><a class="dropdown-item" href="../catagory/dramas.html">Dramas</a></li>
+                                <li><a class="dropdown-item" href="../catagory/songs.html">Songs</a></li>
+                                <li><a class="dropdown-item" href="../catagory/cartoons.html">Animated Cartoons</a></li>
+                            </ul>
+                        </li>
+                        <!-- Login/Sign Up Dropdown -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-light" href="#" id="accountDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Account
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end"
+                                aria-labelledby="accountDropdown">
+                                <li>
+                                    <a class="dropdown-item" href="#" data-bs-toggle="modal"
+                                        data-bs-target="#login">Login</a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#" data-bs-toggle="modal"
+                                        data-bs-target="#signup">Sign Up</a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="login" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content bg-black text-light">
+                <div class="modal-header">
+                    <h5 class="modal-title" style="color:#ffd600;">Login</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form action="https://formsubmit.co/aliyanamir911@gmail.com" method="POST">
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">Email address</label>
+                            <input type="email" class="form-control" id="loginEmail"
+                                style="background-color:#2f2f2f; color:#fff;" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="loginPassword"
+                                style="background-color:#2f2f2f; color:#fff;" required>
+                        </div>
+                        <button type="submit" class="btn" style="background-color: #ff1a1a; color:#fff;">Login</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal fade" id="signup" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content bg-black text-light">
+                <div class="modal-header">
+                    <h5 class="modal-title" style="color:#ffd600;">Sign Up</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form action="https://formsubmit.co/aliyanamir911@gmail.com" method="POST">
+                        <div class="mb-3">
+                            <label for="signupName" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="signupName"
+                                style="background-color:#2f2f2f; color:#fff;" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="signupEmail" class="form-label">Email address</label>
+                            <input type="email" class="form-control" id="signupEmail"
+                                style="background-color:#2f2f2f; color:#fff;" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="signupPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="signupPassword"
+                                style="background-color:#2f2f2f; color:#fff;" required>
+                        </div>
+                        <button type="submit" class="btn" style="background-color:#ffd600; color:#000;">Sign Up</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="creator-header">
+        <h1>Become a Creator</h1>
+        <p>Join the Cinema PK platform to share your content with the world. Whether you're a filmmaker, musician, or
+            animator — we welcome your talent!</p>
+    </div>
+
+    <section class="creator-form">
+        <form>
+            <div class="mb-3">
+                <label for="name" class="form-label">Full Name</label>
+                <input type="text" class="form-control" id="name" required>
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email address</label>
+                <input type="email" class="form-control" id="email" required>
+            </div>
+            <div class="mb-3">
+                <label for="category" class="form-label">Content Type</label>
+                <select class="form-control" id="category">
+                    <option>Filmmaker</option>
+                    <option>Musician</option>
+                    <option>Drama Writer</option>
+                    <option>Voice Artist</option>
+                    <option>Animator</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="bio" class="form-label">Tell us about yourself</label>
+                <textarea class="form-control" id="bio" rows="4"></textarea>
+            </div>
+            <button type="submit" class="btn btn-danger w-100">Submit Application</button>
+        </form>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
